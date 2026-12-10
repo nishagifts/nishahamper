@@ -10,158 +10,178 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --primary: #c2185b;
-      --primary-light: #fce4ec;
-      --primary-dark: #880e4f;
-      --accent: #1b5e20;
-      --bg-color: #fafafa;
+      --primary: #ff4b6e;
+      --primary-grad: linear-gradient(135deg, #ff4b6e 0%, #ff758c 100%);
+      --primary-light: #fff0f3;
+      --primary-dark: #d81b4b;
+      --accent: #16a34a;
+      --bg-color: #fffafb;
       --card-bg: #ffffff;
       --text-dark: #1f2937;
       --text-muted: #6b7280;
-      --border-color: #e5e7eb;
+      --border-color: #fce7eb;
       --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font-main); background: var(--bg-color); color: var(--text-dark); line-height: 1.6; }
+    body { font-family: var(--font-main); background: var(--bg-color); color: var(--text-dark); line-height: 1.5; }
 
-    .top-bar { background: var(--primary-dark); color: #fff; text-align: center; font-size: 0.85rem; padding: 8px 15px; font-weight: 500; }
+    .top-bar { background: var(--primary-grad); color: #fff; text-align: center; font-size: 0.8rem; padding: 7px 12px; font-weight: 600; letter-spacing: 0.2px; }
 
-    header { background: var(--card-bg); box-shadow: 0 2px 12px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color); }
-    .nav-container { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .brand-area { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand-logo-img { height: 44px; width: 44px; object-fit: contain; border-radius: 8px; display: none; }
-    .logo { font-size: 1.5rem; font-weight: 800; color: #111827; line-height: 1.1; }
+    header { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); box-shadow: 0 2px 14px rgba(255, 75, 110, 0.08); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color); }
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .brand-area { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-logo-img { height: 40px; width: 40px; object-fit: contain; border-radius: 10px; display: none; border: 1px solid #ffd6de; }
+    .logo { font-size: 1.35rem; font-weight: 800; color: #111827; line-height: 1.1; }
     .logo span { color: var(--primary); }
-    .logo-sub { font-size: 0.72rem; color: var(--text-muted); display: block; }
+    .logo-sub { font-size: 0.7rem; color: var(--text-muted); display: block; }
 
-    .nav-links { display: flex; gap: 24px; }
-    .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.92rem; }
     .nav-links a:hover { color: var(--primary); }
 
-    .cart-btn { background: var(--primary); color: #fff; padding: 10px 18px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
-    .cart-btn:hover { background: var(--primary-dark); }
+    .cart-btn { background: var(--primary-grad); color: #fff; padding: 9px 15px; border: none; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 0.86rem; box-shadow: 0 4px 12px rgba(255, 75, 110, 0.28); }
 
-    /* HERO BANNER SECTION */
+    /* COMPACT APP-STYLE ROUNDED HERO BANNER */
+    .hero-wrapper { max-width: 1200px; margin: 14px auto 0; padding: 0 14px; }
     .hero {
       position: relative;
+      border-radius: 20px;
       background-color: #2d0a18;
-      background-image: linear-gradient(rgba(25, 6, 15, 0.62), rgba(25, 6, 15, 0.72)), url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1400&q=85');
+      background-image: linear-gradient(105deg, rgba(25, 8, 16, 0.82) 0%, rgba(25, 8, 16, 0.45) 100%), url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1400&q=85');
       background-size: cover;
       background-position: center;
-      padding: 75px 20px;
-      text-align: center;
+      padding: 36px 22px;
+      text-align: left;
       color: #ffffff;
+      box-shadow: 0 10px 25px rgba(255, 75, 110, 0.16);
+      overflow: hidden;
     }
-    .hero-badge { display: inline-block; background: rgba(255, 255, 255, 0.95); color: var(--primary-dark); padding: 6px 16px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-    .hero h1 { font-size: 2.6rem; margin-bottom: 14px; color: #ffffff; font-weight: 800; max-width: 780px; margin-inline: auto; line-height: 1.25; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
-    .hero h1 span { color: #ff80ab; }
-    .hero p { font-size: 1.1rem; margin-bottom: 28px; color: #f3f4f6; max-width: 620px; margin-inline: auto; text-shadow: 0 1px 6px rgba(0,0,0,0.4); }
-    .cta-button { background: var(--primary); color: #fff; font-size: 1.05rem; padding: 14px 36px; border: 2px solid #ff80ab; border-radius: 8px; cursor: pointer; font-weight: 700; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); transition: transform 0.2s; }
-    .cta-button:hover { transform: scale(1.03); background: var(--primary-dark); }
+    .hero-badge { display: inline-block; background: rgba(255, 255, 255, 0.95); color: var(--primary-dark); padding: 4px 12px; border-radius: 50px; font-size: 0.74rem; font-weight: 700; margin-bottom: 10px; }
+    .hero h1 { font-size: 2.1rem; margin-bottom: 8px; color: #ffffff; font-weight: 800; max-width: 560px; line-height: 1.2; }
+    .hero h1 span { color: #ff9eb0; }
+    .hero p { font-size: 0.92rem; margin-bottom: 18px; color: #f3f4f6; max-width: 480px; line-height: 1.45; }
+    .cta-button { background: var(--primary-grad); color: #fff; font-size: 0.92rem; padding: 11px 24px; border: none; border-radius: 50px; cursor: pointer; font-weight: 700; box-shadow: 0 6px 16px rgba(255, 75, 110, 0.4); }
 
-    .trust-strip { background: #fff; border-bottom: 1px solid var(--border-color); padding: 20px; }
-    .trust-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; text-align: center; }
-    .trust-item strong { display: block; font-size: 0.96rem; color: #111827; }
-    .trust-item span { font-size: 0.84rem; color: var(--text-muted); }
+    /* SCROLLABLE CATEGORY CHIPS */
+    .category-bar-wrap { max-width: 1200px; margin: 16px auto 0; padding: 0 14px; }
+    .category-filter { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .category-filter::-webkit-scrollbar { display: none; }
+    .cat-btn { flex: 0 0 auto; padding: 8px 16px; border: 1.5px solid #ffd1da; background: #fff; color: #374151; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 0.82rem; transition: all 0.2s; }
+    .cat-btn.active { background: var(--primary-grad); color: #fff; border-color: transparent; box-shadow: 0 4px 10px rgba(255, 75, 110, 0.25); }
 
-    .container { max-width: 1200px; margin: 45px auto; padding: 0 20px; }
-    .section-title { text-align: center; font-size: 1.95rem; margin-bottom: 6px; color: #111827; font-weight: 800; }
-    .section-subtitle { text-align: center; color: var(--text-muted); font-size: 0.96rem; margin-bottom: 30px; }
+    /* TRUST STRIP COMPACT */
+    .trust-strip { max-width: 1200px; margin: 12px auto 0; padding: 0 14px; }
+    .trust-grid { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+    .trust-item strong { display: block; font-size: 0.8rem; color: #111827; }
+    .trust-item span { font-size: 0.72rem; color: var(--text-muted); }
 
-    .category-filter { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-    .cat-btn { padding: 7px 16px; border: 1px solid #f48fb1; background: #fff; color: var(--primary); border-radius: 20px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
-    .cat-btn.active, .cat-btn:hover { background: var(--primary); color: #fff; }
+    /* PRODUCT SECTION & 2-COLUMN MOBILE GRID */
+    .container { max-width: 1200px; margin: 22px auto 40px; padding: 0 14px; }
+    .section-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; }
+    .section-title { font-size: 1.35rem; color: #111827; font-weight: 800; }
+    .section-subtitle { color: var(--text-muted); font-size: 0.82rem; }
+    .count-pill { background: var(--primary-light); color: var(--primary-dark); font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 50px; }
 
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 26px; }
-    .product-card { background: var(--card-bg); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.05); transition: transform 0.25s; border: 1px solid var(--border-color); position: relative; display: flex; flex-direction: column; justify-content: space-between; }
-    .product-card:hover { transform: translateY(-5px); }
-    .badge { position: absolute; top: 12px; left: 12px; background: #111827; color: #fff; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.74rem; z-index: 10; }
-    .product-image { width: 100%; height: 230px; object-fit: cover; background: #f3f4f6; }
-    .product-info { padding: 18px; }
-    .rating { color: #d97706; margin-bottom: 6px; font-size: 0.84rem; font-weight: 600; }
-    .product-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 6px; color: #111827; }
-    .product-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; }
-    .price-container { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .original-price { text-decoration: line-through; color: #9ca3af; font-size: 0.92rem; }
-    .current-price { font-size: 1.55rem; font-weight: 800; color: #111827; }
-    .discount-badge { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 5px; font-size: 0.76rem; font-weight: 700; }
-    .add-btn { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 0.96rem; font-weight: 700; cursor: pointer; }
-    .add-btn:hover { background: var(--primary-dark); }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .product-card { background: var(--card-bg); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid var(--border-color); position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { position: absolute; top: 8px; left: 8px; background: rgba(17, 24, 39, 0.85); color: #fff; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 0.65rem; z-index: 10; }
+    .product-image { width: 100%; height: 195px; object-fit: cover; background: #fff0f3; }
+    .product-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .rating { color: #f59e0b; margin-bottom: 3px; font-size: 0.72rem; font-weight: 700; }
+    .product-title { font-size: 0.94rem; font-weight: 700; margin-bottom: 4px; color: #111827; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .product-desc { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .price-container { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .current-price { font-size: 1.15rem; font-weight: 800; color: #111827; }
+    .original-price { text-decoration: line-through; color: #9ca3af; font-size: 0.78rem; }
+    .discount-badge { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; }
+    .add-btn { width: 100%; padding: 9px 10px; background: var(--primary-grad); color: #fff; border: none; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 75, 110, 0.22); }
+    .add-btn:hover { opacity: 0.92; }
 
     /* CHECKOUT */
-    #checkout-page { display: none; background: #fff; border-top: 3px solid var(--primary); padding: 45px 20px; margin-top: 40px; }
-    .checkout-wrapper { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 30px; }
-    .checkout-left { flex: 1.25; min-width: 300px; background: #fafafa; padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); }
-    .checkout-right { flex: 1; min-width: 300px; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.07); border: 1px solid var(--border-color); text-align: center; }
+    #checkout-page { display: none; background: #fff; border-top: 3px solid var(--primary); padding: 35px 14px; margin-top: 30px; }
+    .checkout-wrapper { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; }
+    .checkout-left { flex: 1.25; min-width: 290px; background: #fffafb; padding: 20px; border-radius: 16px; border: 1px solid var(--border-color); }
+    .checkout-right { flex: 1; min-width: 290px; background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 6px 24px rgba(0,0,0,0.06); border: 1px solid var(--border-color); text-align: center; }
 
-    .form-group { margin-bottom: 13px; text-align: left; }
-    label { display: block; margin-bottom: 4px; font-weight: 600; color: #374151; font-size: 0.86rem; }
-    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 0.94rem; font-family: inherit; background: #fff; }
+    .form-group { margin-bottom: 12px; text-align: left; }
+    label { display: block; margin-bottom: 4px; font-weight: 600; color: #374151; font-size: 0.84rem; }
+    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 9px; font-size: 0.92rem; font-family: inherit; background: #fff; }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); outline: none; }
 
-    .order-summary { text-align: left; background: #f9fafb; padding: 14px; border-radius: 8px; margin: 12px 0; border: 1px solid #e5e7eb; }
-    .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #d1d5db; font-size: 0.9rem; }
-    .total-row { font-weight: 800; font-size: 1.25rem; color: #111827; margin-top: 8px; display: flex; justify-content: space-between; }
+    .order-summary { text-align: left; background: #fffafb; padding: 12px; border-radius: 10px; margin: 12px 0; border: 1px solid var(--border-color); }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #f3d1d8; font-size: 0.88rem; }
+    .total-row { font-weight: 800; font-size: 1.2rem; color: #111827; margin-top: 8px; display: flex; justify-content: space-between; }
 
-    .qr-box { background: #fff8fa; border: 1px solid #f48fb1; border-radius: 10px; padding: 15px; margin: 14px 0; }
-    .qr-display { margin: 10px auto; width: 200px; height: 200px; background: #fff; border: 1px solid #e5e7eb; padding: 8px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .qr-box { background: #fff0f3; border: 1px solid #ffc2d1; border-radius: 12px; padding: 14px; margin: 14px 0; }
+    .qr-display { margin: 10px auto; width: 190px; height: 190px; background: #fff; border: 1px solid #e5e7eb; padding: 8px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
     .qr-display img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    .btn-pay { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .btn-pay { width: 100%; padding: 13px; background: var(--primary-grad); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 10px; }
 
     /* ORDER CONFIRMATION */
-    #order-confirmation { display: none; max-width: 540px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #f8bbd0; text-align: center; }
-    .confirm-details-box { background: #fff0f5; border-radius: 10px; padding: 18px; margin: 18px 0; text-align: left; font-size: 0.93rem; line-height: 1.85; border: 1px solid #f8bbd0; }
+    #order-confirmation { display: none; max-width: 520px; margin: 30px auto; background: #fff; padding: 26px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #ffc2d1; text-align: center; }
+    .confirm-details-box { background: #fff0f3; border-radius: 12px; padding: 16px; margin: 16px 0; text-align: left; font-size: 0.9rem; line-height: 1.8; border: 1px solid #ffc2d1; }
 
     /* REVIEWS */
-    .testimonials { background: #fff; padding: 55px 20px; border-top: 1px solid var(--border-color); }
-    .review-summary-bar { max-width: 700px; margin: 0 auto 30px; background: #fff8fa; border: 1px solid #f8bbd0; border-radius: 12px; padding: 16px 24px; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 15px; text-align: center; }
-    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
-    .testimonial-card { background: #fafafa; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); }
-    .user-info { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .user-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; }
-    .verified-badge { color: var(--accent); font-size: 0.8rem; font-weight: 600; }
-    .load-more-reviews { display: block; margin: 30px auto 0; padding: 11px 28px; background: #111827; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .testimonials { background: #fff; padding: 45px 14px; border-top: 1px solid var(--border-color); }
+    .review-summary-bar { max-width: 700px; margin: 0 auto 24px; background: #fff0f3; border: 1px solid #ffc2d1; border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-around; align-items: center; gap: 10px; text-align: center; }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; max-width: 1200px; margin: 0 auto; }
+    .testimonial-card { background: #fffafb; padding: 16px; border-radius: 14px; border: 1px solid var(--border-color); }
+    .user-info { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary-grad); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.85rem; }
+    .verified-badge { color: var(--accent); font-size: 0.76rem; font-weight: 600; }
+    .load-more-reviews { display: block; margin: 24px auto 0; padding: 10px 24px; background: #111827; color: #fff; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
 
-    /* FLOATING WHATSAPP */
-    .wa-float-wrap { position: fixed; bottom: 22px; right: 22px; z-index: 1500; display: flex; flex-direction: column; align-items: flex-end; }
-    .wa-popup-bubble { background: #fff; color: #111827; padding: 10px 14px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); font-size: 0.84rem; margin-bottom: 10px; border: 1px solid #e5e7eb; max-width: 230px; position: relative; animation: floatBounce 3s infinite ease-in-out; }
-    .wa-popup-close { position: absolute; top: 3px; right: 7px; background: none; border: none; font-size: 0.9rem; color: #888; cursor: pointer; }
-    .wa-float-btn { background: #25D366; color: #fff; padding: 12px 20px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); }
-    @keyframes floatBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    /* COMPACT FLOATING WHATSAPP */
+    .wa-float-wrap { position: fixed; bottom: 16px; right: 16px; z-index: 1500; display: flex; flex-direction: column; align-items: flex-end; }
+    .wa-popup-bubble { background: #fff; color: #111827; padding: 7px 22px 7px 11px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); font-size: 0.75rem; margin-bottom: 7px; border: 1px solid #e5e7eb; max-width: 195px; position: relative; }
+    .wa-popup-close { position: absolute; top: 2px; right: 6px; background: none; border: none; font-size: 0.85rem; color: #888; cursor: pointer; }
+    .wa-float-btn { background: #25D366; color: #fff; padding: 10px 16px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; box-shadow: 0 5px 16px rgba(37, 211, 102, 0.35); }
 
-    footer { background: #111827; color: #d1d5db; padding: 50px 20px 25px; }
-    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 35px; max-width: 1200px; margin: 0 auto; }
-    .footer-col h3 { margin-bottom: 14px; color: #fff; font-size: 1.05rem; }
-    .footer-links li { list-style: none; margin-bottom: 9px; font-size: 0.9rem; }
+    footer { background: #111827; color: #d1d5db; padding: 40px 16px 22px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto; }
+    .footer-col h3 { margin-bottom: 12px; color: #fff; font-size: 1rem; }
+    .footer-links li { list-style: none; margin-bottom: 8px; font-size: 0.85rem; }
     .footer-links a { text-decoration: none; color: #9ca3af; }
-    .copyright { text-align: center; margin-top: 35px; padding-top: 18px; border-top: 1px solid #374151; font-size: 0.84rem; color: #9ca3af; }
+    .copyright { text-align: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid #374151; font-size: 0.8rem; color: #9ca3af; }
 
     /* SECRET ADMIN CONTROL PANEL */
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); display: none; justify-content: center; align-items: center; z-index: 3000; padding: 15px; }
-    .admin-modal-box { background: #fff; max-width: 780px; width: 100%; padding: 25px; border-radius: 14px; position: relative; max-height: 92vh; overflow-y: auto; text-align: left; }
-    .modal-close { position: absolute; top: 14px; right: 18px; font-size: 1.6rem; border: none; background: none; cursor: pointer; color: #6b7280; }
-    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
-    .admin-tab-btn { padding: 8px 14px; border: 1px solid #ddd; background: #f9fafb; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); display: none; justify-content: center; align-items: center; z-index: 3000; padding: 12px; }
+    .admin-modal-box { background: #fff; max-width: 780px; width: 100%; padding: 20px; border-radius: 16px; position: relative; max-height: 92vh; overflow-y: auto; text-align: left; }
+    .modal-close { position: absolute; top: 12px; right: 16px; font-size: 1.6rem; border: none; background: none; cursor: pointer; color: #6b7280; }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    .admin-tab-btn { padding: 7px 12px; border: 1px solid #ddd; background: #f9fafb; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.8rem; }
     .admin-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .admin-tab-content { display: none; }
     .admin-tab-content.active { display: block; }
-    .admin-btn { padding: 10px 18px; background: var(--primary); color: #fff; border: none; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
-    .admin-list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 8px; background: #fafafa; font-size: 0.88rem; }
-    .del-btn { background: #dc2626; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; }
+    .admin-btn { padding: 10px 16px; background: var(--primary-grad); color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+    .admin-list-item { display: flex; justify-content: space-between; align-items: center; padding: 9px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 7px; background: #fafafa; font-size: 0.84rem; }
+    .del-btn { background: #dc2626; color: #fff; border: none; padding: 4px 9px; border-radius: 5px; cursor: pointer; font-size: 0.76rem; }
 
+    /* MOBILE 2-COLUMN APP GRID */
     @media (max-width: 768px) {
-      .hero { padding: 55px 16px; }
-      .hero h1 { font-size: 1.95rem; }
       .nav-links { display: none; }
+      .hero { padding: 24px 16px; border-radius: 16px; }
+      .hero h1 { font-size: 1.42rem; }
+      .hero p { font-size: 0.8rem; margin-bottom: 14px; }
+      .cta-button { padding: 9px 18px; font-size: 0.82rem; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .product-image { height: 150px; }
+      .product-info { padding: 9px; }
+      .product-title { font-size: 0.84rem; }
+      .product-desc { font-size: 0.7rem; margin-bottom: 7px; }
+      .current-price { font-size: 1rem; }
+      .original-price { font-size: 0.72rem; }
+      .add-btn { padding: 8px; font-size: 0.76rem; border-radius: 8px; }
       .checkout-wrapper { flex-direction: column; }
     }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">🎁 Free Express Delivery Across India • Handcrafted & Personalized Gift Hampers</div>
+  <div class="top-bar">🎁 Free Express Delivery Across India • Custom Gift Note Included</div>
 
   <header>
     <div class="nav-container">
@@ -174,7 +194,7 @@
       </a>
       <nav class="nav-links">
         <a href="#home">Home</a>
-        <a href="#products">Gift Hampers</a>
+        <a href="#products">50+ Hampers</a>
         <a href="#reviews">Reviews (125+)</a>
         <a href="#contact">Policies</a>
       </nav>
@@ -182,31 +202,45 @@
     </div>
   </header>
 
-  <section class="hero" id="home">
-    <div class="hero-badge">⭐ Rated 4.9/5 by 10,000+ Happy Customers Across India</div>
-    <h1>Make Every Moment Special with <span>Customized Gift Hampers</span></h1>
-    <p>Thoughtfully curated chocolates, keepsakes, photo frames, and personalized greeting cards delivered safely to your loved ones.</p>
-    <button class="cta-button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore All Gifts</button>
-  </section>
+  <!-- APP-STYLE ROUNDED HERO BANNER -->
+  <div class="hero-wrapper">
+    <section class="hero" id="home">
+      <div class="hero-badge">⭐ Rated 4.9/5 • 10,000+ Happy Customers</div>
+      <h1>Make Every Moment Special with <span>Customized Hampers</span></h1>
+      <p>Luxury chocolates, personalized photo frames, perfumes & heartfelt cards delivered across India.</p>
+      <button class="cta-button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore 50+ Gifts →</button>
+    </section>
+  </div>
 
-  <div class="trust-strip">
-    <div class="trust-grid">
-      <div class="trust-item"><strong>🚚 4–6 Days Express Delivery</strong><span>Safe & damage-proof packaging</span></div>
-      <div class="trust-item"><strong>✍️ Free Custom Gift Note</strong><span>Add personal name & message</span></div>
-      <div class="trust-item"><strong>🔒 100% Verified UPI Checkout</strong><span>Instant order ID & Gmail receipt</span></div>
-      <div class="trust-item"><strong>💬 Live WhatsApp Help</strong><span>Direct support before & after order</span></div>
+  <!-- SCROLLABLE CATEGORY CHIPS -->
+  <div class="category-bar-wrap">
+    <div class="category-filter" id="categoryButtons">
+      <button class="cat-btn active" onclick="filterProducts('All', this)">🔥 All Gifts (50)</button>
+      <button class="cat-btn" onclick="filterProducts('Couple', this)">❤️ Couple Special</button>
+      <button class="cat-btn" onclick="filterProducts('Birthday', this)">🎂 Birthday</button>
+      <button class="cat-btn" onclick="filterProducts('Chocolate', this)">🍫 Chocolate & Rose</button>
+      <button class="cat-btn" onclick="filterProducts('Anniversary', this)">💍 Anniversary</button>
     </div>
   </div>
 
-  <div class="container" id="products">
-    <h2 class="section-title">Bestselling Gift Collection</h2>
-    <p class="section-subtitle">Choose from our handcrafted hampers & personalized gifts</p>
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-grid">
+      <div class="trust-item"><strong>🚚 4–6 Days Delivery</strong><span>Damage-proof packing</span></div>
+      <div class="trust-item"><strong>✍️ Free Gift Card</strong><span>Custom name & note</span></div>
+      <div class="trust-item"><strong>🔒 Verified UPI Pay</strong><span>Instant Gmail receipt</span></div>
+      <div class="trust-item"><strong>💬 WhatsApp Help</strong><span>Live order support</span></div>
+    </div>
+  </div>
 
-    <div class="category-filter" id="categoryButtons">
-      <button class="cat-btn active" onclick="filterProducts('All', this)">All Gifts</button>
-      <button class="cat-btn" onclick="filterProducts('Couple', this)">Couple Special</button>
-      <button class="cat-btn" onclick="filterProducts('Birthday', this)">Birthday</button>
-      <button class="cat-btn" onclick="filterProducts('Chocolate', this)">Chocolate & Rose</button>
+  <!-- PRODUCT GRID -->
+  <div class="container" id="products">
+    <div class="section-header-row">
+      <div>
+        <h2 class="section-title">🔥 Trending Gift Hampers</h2>
+        <p class="section-subtitle">Handcrafted & personalized with love (₹700 – ₹1,499)</p>
+      </div>
+      <span class="count-pill" id="productCounterBadge">50 Hampers</span>
     </div>
 
     <div class="product-grid" id="dynamicProductGrid"></div>
@@ -216,8 +250,8 @@
   <div id="checkout-page">
     <div class="checkout-wrapper">
       <div class="checkout-left">
-        <h2 style="margin-bottom: 6px;">📦 Shipping & Personalization Details</h2>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">Order receipt will be sent automatically to your Gmail ID.</p>
+        <h2 style="margin-bottom: 6px; font-size: 1.25rem;">📦 Shipping & Personalization Details</h2>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">Order receipt will be sent automatically to your Gmail ID.</p>
         <form id="checkoutForm" onsubmit="confirmOrder(event)">
           <div class="form-group"><label>Recipient / Full Name *</label><input type="text" id="custName" placeholder="Enter full name" required></div>
           <div class="form-group"><label>Mobile Number *</label><input type="tel" id="custPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required></div>
@@ -229,18 +263,18 @@
       </div>
 
       <div class="checkout-right">
-        <h3>🧾 Order Summary & UPI Payment</h3>
+        <h3 style="font-size: 1.15rem;">🧾 Order Summary & UPI Payment</h3>
         <div class="order-summary" id="cartItemsList"></div>
-        <button type="button" onclick="clearCart()" style="background:none;border:none;color:#dc2626;font-size:0.82rem;text-decoration:underline;cursor:pointer;margin-bottom:8px;">Clear Cart</button>
-        <div class="summary-row"><span>Delivery</span><span style="color:#166534;font-weight:700;">FREE</span></div>
+        <button type="button" onclick="clearCart()" style="background:none;border:none;color:#dc2626;font-size:0.8rem;text-decoration:underline;cursor:pointer;margin-bottom:8px;">Clear Cart</button>
+        <div class="summary-row"><span>Delivery</span><span style="color:#16a34a;font-weight:700;">FREE</span></div>
         <div class="total-row"><span>Total Payable</span><span id="summaryTotal">₹0</span></div>
 
         <div class="qr-box">
-          <p style="font-weight: 700; color: var(--primary-dark); font-size: 0.94rem;">Scan & Pay via Any UPI App</p>
+          <p style="font-weight: 700; color: var(--primary-dark); font-size: 0.9rem;">Scan & Pay via Any UPI App</p>
           <div class="qr-display"><img id="paymentQr" src="" alt="Scan UPI QR"></div>
-          <p style="font-size: 0.8rem; color: #4b5563; font-weight: 600;">PhonePe • Google Pay • Paytm • BHIM</p>
+          <p style="font-size: 0.78rem; color: #4b5563; font-weight: 600;">PhonePe • Google Pay • Paytm • BHIM</p>
 
-          <div class="form-group" style="margin-top: 12px;">
+          <div class="form-group" style="margin-top: 10px;">
             <label>12-Digit UPI Transaction / UTR ID *</label>
             <input type="text" id="utrNumber" form="checkoutForm" placeholder="Enter 12-digit UTR after payment" pattern="[0-9]{12}" maxlength="12" required>
           </div>
@@ -253,44 +287,44 @@
 
   <!-- Order Confirmation Receipt -->
   <div id="order-confirmation">
-    <h2 style="font-size: 1.6rem; color: #111827;">Nisha <span style="color: var(--primary);">Gifts 🎁</span></h2>
-    <p style="font-size: 0.85rem; color: #6b7280; margin-bottom: 12px;">Personalized & Customized Gifts</p>
-    <div id="mailStatusBadge" style="display:inline-block;background:#dcfce7;color:#166534;padding:6px 14px;border-radius:6px;font-size:0.84rem;font-weight:700;margin-bottom:14px;">
+    <h2 style="font-size: 1.5rem; color: #111827;">Nisha <span style="color: var(--primary);">Gifts 🎁</span></h2>
+    <p style="font-size: 0.82rem; color: #6b7280; margin-bottom: 10px;">Personalized & Customized Gifts</p>
+    <div id="mailStatusBadge" style="display:inline-block;background:#dcfce7;color:#166534;padding:5px 12px;border-radius:6px;font-size:0.8rem;font-weight:700;margin-bottom:12px;">
       📧 Confirmation Receipt Sent to Your Gmail!
     </div>
-    <h3 style="margin-bottom: 8px;">Hello <span id="confName">Customer</span>, Your Order is Confirmed! 🎉</h3>
+    <h3 style="margin-bottom: 8px; font-size: 1.1rem;">Hello <span id="confName">Customer</span>, Your Order is Confirmed! 🎉</h3>
     <div class="confirm-details-box">
       <strong style="color: var(--primary);">Order Details:</strong><br>
       <b>Order ID:</b> <span id="confOrderId"></span><br>
       <b>Product:</b> <span id="confProduct"></span><br>
       <b>Price Paid:</b> <span id="confPrice"></span><br>
       <b>UPI UTR No:</b> <span id="confUtr"></span><br>
-      <b>Status:</b> <span style="color: #c2185b; font-weight: bold;">Order Placed (Under Review)</span><br>
+      <b>Status:</b> <span style="color: #d81b4b; font-weight: bold;">Order Placed (Under Review)</span><br>
       <b>Estimated Delivery:</b> 4–6 Business Days
     </div>
-    <button onclick="window.print()" style="background:#111827;color:#fff;border:none;padding:10px 22px;border-radius:6px;font-weight:600;cursor:pointer;">🖨️ Print / Save Receipt</button>
+    <button onclick="window.print()" style="background:#111827;color:#fff;border:none;padding:9px 20px;border-radius:8px;font-weight:600;cursor:pointer;font-size:0.86rem;">🖨️ Print / Save Receipt</button>
   </div>
 
   <!-- 125+ Reviews -->
   <div class="testimonials" id="reviews">
-    <h2 class="section-title">Verified Customer Reviews</h2>
-    <p class="section-subtitle">Trusted by thousands of gift buyers across India</p>
+    <h2 class="section-title" style="text-align:center; margin-bottom:4px;">Verified Customer Reviews</h2>
+    <p class="section-subtitle" style="text-align:center; margin-bottom:20px;">Trusted by thousands of gift buyers across India</p>
     <div class="review-summary-bar">
-      <div><strong style="font-size: 1.6rem; color: var(--primary);">4.9 / 5</strong><br><span style="font-size: 0.85rem; color: #555;">⭐⭐⭐⭐⭐ Average Rating</span></div>
-      <div><strong style="font-size: 1.6rem; color: #111827;" id="totalReviewCounter">126+</strong><br><span style="font-size: 0.85rem; color: #555;">Verified Reviews</span></div>
-      <div><strong style="font-size: 1.6rem; color: var(--accent);">99%</strong><br><span style="font-size: 0.85rem; color: #555;">On-Time Delivery</span></div>
+      <div><strong style="font-size: 1.35rem; color: var(--primary);">4.9 / 5</strong><br><span style="font-size: 0.78rem; color: #555;">⭐⭐⭐⭐⭐ Rating</span></div>
+      <div><strong style="font-size: 1.35rem; color: #111827;" id="totalReviewCounter">126+</strong><br><span style="font-size: 0.78rem; color: #555;">Verified Reviews</span></div>
+      <div><strong style="font-size: 1.35rem; color: var(--accent);">99%</strong><br><span style="font-size: 0.78rem; color: #555;">On-Time Delivery</span></div>
     </div>
     <div class="testimonial-grid" id="reviewsContainer"></div>
     <button class="load-more-reviews" id="loadMoreBtn" onclick="loadMoreReviews()">Load More Reviews (120+)</button>
   </div>
 
-  <!-- Floating Side WhatsApp Popup -->
+  <!-- Compact Floating WhatsApp -->
   <div class="wa-float-wrap" id="waFloatingWidget">
     <div class="wa-popup-bubble" id="waPopupBubble">
       <button class="wa-popup-close" onclick="document.getElementById('waPopupBubble').style.display='none'">&times;</button>
-      <span id="waPopupText">👋 Need help customizing your gift? Chat with us!</span>
+      <span id="waPopupText">👋 Need help customizing your gift?</span>
     </div>
-    <a id="waFloatLink" href="https://wa.me/919999999999" target="_blank" class="wa-float-btn"><span>💬</span> WhatsApp Support</a>
+    <a id="waFloatLink" href="https://wa.me/919999999999" target="_blank" class="wa-float-btn"><span>💬</span> WhatsApp</a>
   </div>
 
   <!-- Clean Customer Footer -->
@@ -298,7 +332,7 @@
     <div class="footer-grid">
       <div class="footer-col">
         <h3 id="footerBrandName">Nisha Gifts</h3>
-        <p style="font-size: 0.88rem; color: #9ca3af;">Handcrafted & personalized gift hampers delivered safely across India.</p>
+        <p style="font-size: 0.84rem; color: #9ca3af;">Handcrafted & personalized gift hampers delivered safely across India.</p>
       </div>
       <div class="footer-col">
         <h3>Policies & Info</h3>
@@ -324,10 +358,10 @@
   <div class="modal-overlay" id="adminModal">
     <div class="admin-modal-box">
       <button class="modal-close" onclick="closeAdminPanel()">&times;</button>
-      <h2 style="color: var(--primary);">☁️ Live Cloud Control Panel</h2>
-      <p style="font-size: 0.85rem; color: #166534; font-weight: 600;" id="cloudStatusText">● Connected to Live Cloud</p>
+      <h2 style="color: var(--primary); font-size: 1.3rem;">☁️ Live Cloud Control Panel</h2>
+      <p style="font-size: 0.8rem; color: #16a34a; font-weight: 600;" id="cloudStatusText">● Connected to Live Cloud</p>
 
-      <div id="adminLoginBox" style="margin-top: 20px;">
+      <div id="adminLoginBox" style="margin-top: 16px;">
         <div class="form-group"><label>Enter Admin Password</label><input type="password" id="adminPassField" placeholder="Enter Password"></div>
         <button class="admin-btn" onclick="loginAdmin()">Unlock Live Control Panel</button>
       </div>
@@ -351,10 +385,11 @@
                 <option value="Couple">Couple</option>
                 <option value="Birthday">Birthday</option>
                 <option value="Chocolate">Chocolate</option>
+                <option value="Anniversary">Anniversary</option>
               </select>
             </div>
-            <div class="form-group"><label>Sale Price (₹) *</label><input type="number" id="newGiftPrice" placeholder="e.g. 599"></div>
-            <div class="form-group"><label>MRP / Old Price (₹)</label><input type="number" id="newGiftMrp" placeholder="e.g. 1199"></div>
+            <div class="form-group"><label>Sale Price (₹) *</label><input type="number" id="newGiftPrice" placeholder="e.g. 899"></div>
+            <div class="form-group"><label>MRP / Old Price (₹)</label><input type="number" id="newGiftMrp" placeholder="e.g. 1499"></div>
           </div>
           <div class="form-group"><label>Short Description</label><input type="text" id="newGiftDesc" placeholder="Includes photo frame, chocolates & card"></div>
           <div class="form-group">
@@ -363,13 +398,13 @@
             <input type="text" id="newGiftImgUrl" placeholder="Image URL or Uploaded Data">
           </div>
           <button class="admin-btn" onclick="addNewGiftProduct()">+ Publish Gift Live</button>
-          <h4 style="margin: 20px 0 10px;">📋 Live Gifts List</h4>
+          <h4 style="margin: 18px 0 8px;">📋 Live Gifts List</h4>
           <div id="adminProductList"></div>
         </div>
 
         <!-- TAB 2: LOGO, BANNER & WHATSAPP -->
         <div id="tabBrand" class="admin-tab-content">
-          <h4 style="margin-bottom: 10px;">🏷️ Brand Name, Logo & Hero Banner (Live for Everyone)</h4>
+          <h4 style="margin-bottom: 10px;">🏷️ Brand Name, Logo & Hero Banner</h4>
           <div class="form-group"><label>Website Brand Name</label><input type="text" id="cfgBrandName" placeholder="Nisha Gifts"></div>
           <div class="form-group"><label>Tagline</label><input type="text" id="cfgTagline" placeholder="Personalized & Customized Gifts"></div>
           <div class="form-group">
@@ -380,12 +415,12 @@
           <div class="form-group">
             <label>Upload Main Hero Banner Photo OR Paste Banner Image URL</label>
             <input type="file" accept="image/*" onchange="compressAndSetImage(event, 'cfgBannerUrl', 1000)" style="margin-bottom: 6px;">
-            <input type="text" id="cfgBannerUrl" placeholder="Banner Image URL (Optional - Default Gift Banner active)">
+            <input type="text" id="cfgBannerUrl" placeholder="Banner Image URL">
           </div>
-          <hr style="margin: 18px 0; border: 0; border-top: 1px solid #eee;">
-          <h4 style="margin-bottom: 10px;">💬 Side WhatsApp Popup (Live for Everyone)</h4>
+          <hr style="margin: 16px 0; border: 0; border-top: 1px solid #eee;">
+          <h4 style="margin-bottom: 10px;">💬 Side WhatsApp Popup</h4>
           <div class="form-group"><label>WhatsApp Number (91 ke saath, bina + ke)</label><input type="text" id="cfgWaNumber" placeholder="918302490451"></div>
-          <div class="form-group"><label>Popup Bubble Message</label><input type="text" id="cfgWaMsg" placeholder="👋 Need help customizing your gift? Chat with us!"></div>
+          <div class="form-group"><label>Popup Bubble Message</label><input type="text" id="cfgWaMsg" placeholder="👋 Need help customizing your gift?"></div>
           <div class="form-group">
             <label>WhatsApp Button Status</label>
             <select id="cfgWaStatus">
@@ -398,19 +433,19 @@
 
         <!-- TAB 3: QR -->
         <div id="tabQr" class="admin-tab-content">
-          <h4 style="margin-bottom: 10px;">💳 Payment QR Code (Live for Everyone)</h4>
+          <h4 style="margin-bottom: 10px;">💳 Payment QR Code</h4>
           <div class="form-group">
             <label>Upload Your UPI QR Photo OR Paste Image URL</label>
             <input type="file" accept="image/*" onchange="compressAndSetImage(event, 'cfgQrImgUrl', 400)" style="margin-bottom: 6px;">
             <input type="text" id="cfgQrImgUrl" placeholder="QR Code Image URL">
           </div>
-          <div class="form-group"><label>OR Dynamic UPI ID (Agar QR photo nahi lagani ho)</label><input type="text" id="cfgUpiId" placeholder="yourname@okaxis"></div>
+          <div class="form-group"><label>OR Dynamic UPI ID</label><input type="text" id="cfgUpiId" placeholder="yourname@okaxis"></div>
           <button class="admin-btn" onclick="saveQrSettings()">💾 Publish QR Live</button>
         </div>
 
         <!-- TAB 4: REVIEWS -->
         <div id="tabReviews" class="admin-tab-content">
-          <h4 style="margin-bottom: 10px;">⭐ Add New Customer Review (Live for Everyone)</h4>
+          <h4 style="margin-bottom: 10px;">⭐ Add New Customer Review</h4>
           <div class="form-group"><label>Customer Name & City</label><input type="text" id="revName" placeholder="e.g. Neha Sharma (Jaipur)"></div>
           <div class="form-group"><label>Review Text</label><textarea id="revText" rows="3" placeholder="Bahut hi sundar gift hamper tha..."></textarea></div>
           <button class="admin-btn" onclick="addCustomReview()">+ Publish Review Live</button>
@@ -454,11 +489,81 @@
       }
     } catch (err) { console.log("Firebase init note:", err); }
 
-    const defaultProducts = [
-      { id: "p1", name: "Premium Chocolate & Rose Gift Box", category: "Chocolate", price: 499, mrp: 999, badge: "BESTSELLER", desc: "Assorted chocolates, scented roses & custom greeting card.", img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80" },
-      { id: "p2", name: "Couple Special Personalized Hamper", category: "Couple", price: 699, mrp: 1299, badge: "COUPLE SPECIAL", desc: "Custom name keepsake box, luxury treats & heartfelt message card.", img: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=600&q=80" },
-      { id: "p3", name: "Birthday Bash Luxury Surprise Box", category: "Birthday", price: 899, mrp: 1599, badge: "MOST LOVED", desc: "Grand celebration hamper with goodies, fairy lights & custom note.", img: "https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=600&q=80" }
+    // ========================================================
+    // 50 CURATED GIFT HAMPERS (ALL PRICED ₹700 TO ₹1499)
+    // ========================================================
+    const giftImagesPool = [
+      "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1548848221-0c2e497ed557?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
     ];
+
+    const catalogSeed = [
+      ["Royal Couple Photo Frame & Chocolate Hamper", "Couple", 899, 1499, "BESTSELLER", "Custom couple photo frame, Dairy Milk Silk, fairy lights & greeting card."],
+      ["Midnight Birthday Surprise Luxury Box", "Birthday", 999, 1699, "TRENDING", "Birthday sash, chocolates, scented candle, fairy lights & custom wish card."],
+      ["Ferrero Rocher & Red Rose Velvet Box", "Chocolate", 1199, 1899, "LUXURY", "16-pc Ferrero Rocher, preserved red roses & personalized love note."],
+      ["Forever Together Anniversary Keepsake Box", "Anniversary", 1299, 1999, "ANNIVERSARY", "Engraved couple mug, photo stand, chocolates & golden ribbon gift box."],
+      ["Sweetheart Dairy Milk & Teddy Hamper", "Couple", 749, 1299, "POPULAR", "Cute plush teddy, assorted Dairy Milk chocolates & custom name card."],
+      ["Queen's Birthday Pink Pamper & Choco Box", "Birthday", 1099, 1799, "FOR HER", "Luxury perfume mist, scrunchies, chocolates & customized birthday card."],
+      ["King's Classic Watch, Wallet & Choco Hamper", "Birthday", 1399, 2199, "FOR HIM", "Personalized wallet, stylish analog watch, chocolates & gift box."],
+      ["Assorted Silk & KitKat Celebration Basket", "Chocolate", 799, 1399, "CHOCO LOVER", "Loaded basket with Silk, KitKat, Ferrero & personalized message tag."],
+      ["Golden Memories Polaroid & Fairy Light Box", "Couple", 849, 1499, "MOST LOVED", "10 custom polaroid photos, wooden clips, warm LED lights & chocolates."],
+      ["Romantic Rose Perfume & Chocolate Trunk", "Anniversary", 1449, 2299, "PREMIUM", "Bella Vita luxury perfume, dark chocolates, roses & keepsake trunk."],
+      ["First Birthday Milestone Keepsake Hamper", "Birthday", 949, 1599, "SPECIAL", "Custom photo frame, greeting card, chocolates & decorative LED box."],
+      ["Mr & Mrs Customized Mug & Treats Box", "Couple", 1149, 1799, "COUPLE", "Pair of printed Mr & Mrs ceramic mugs with assorted premium chocolates."],
+      ["Dark Chocolate & Scented Candle Spa Hamper", "Chocolate", 899, 1499, "RELAX", "Aromatic jar candle, dark chocolate bars, bath salt & custom card."],
+      ["1st Anniversary Photo Collage & Rose Box", "Anniversary", 1249, 1999, "BESTSELLER", "Custom anniversary collage frame, velvet roses & Ferrero Rocher."],
+      ["Best Friend Forever Surprise Gift Box", "Birthday", 799, 1399, "BFF SPECIAL", "Friendship keepsake frame, chocolates, keychain & custom message."],
+      ["Luxury Red & Gold Valentine Style Hamper", "Couple", 1349, 2099, "ROMANTIC", "Red roses, luxury fragrance, assorted chocolates & love letter scroll."],
+      ["Choco-Burst Birthday Explosion Box", "Birthday", 1049, 1699, "SURPRISE", "Multi-layer handmade photo & chocolate explosion gift box."],
+      ["Belgian Truffle & Golden Rose Gift Set", "Chocolate", 1199, 1899, "GOURMET", "Rich chocolate truffles paired with 24k gold-plated rose & box."],
+      ["Silver Jubilee Parents Anniversary Hamper", "Anniversary", 1499, 2499, "ROYAL", "Grand family photo frame, dry fruits, chocolates & blessing card."],
+      ["Long Distance Love Custom Map & Choco Box", "Couple", 999, 1699, "CUSTOM", "Personalized city-to-city love frame, chocolates & handwritten card."],
+      ["Sister Special Rakhi & Birthday Luxury Box", "Birthday", 899, 1499, "FOR SISTER", "Jewelry organizer, scrunchies, chocolates & custom sister note."],
+      ["Brother Special Grooming & Choco Hamper", "Birthday", 1099, 1799, "FOR BROTHER", "Perfume, sunglasses, assorted chocolates & personalized wish card."],
+      ["Heart-Shaped Chocolate & Rose Bouquet Box", "Chocolate", 949, 1599, "HEART BOX", "Velvet heart box filled with Ferrero Rocher & red satin roses."],
+      ["Engagement Congratulations Luxury Trunk", "Anniversary", 1399, 2199, "ENGAGEMENT", "Couple name stand, luxury perfume, chocolates & celebration card."],
+      ["Starry Night LED Photo Frame & Choco Gift", "Couple", 849, 1499, "LED GIFT", "Glowing LED photo frame with assorted chocolates in gift box."],
+      ["Sweet Sixteen Birthday Princess Hamper", "Birthday", 1149, 1899, "TRENDING", "Tiara, lip balm, chocolates, polaroids & custom birthday card."],
+      ["Hazelnut & Almond Artisanal Choco Crate", "Chocolate", 749, 1299, "FRESH", "Handcrafted nut chocolates in a reusable wooden gift crate."],
+      ["25th Wedding Milestone Golden Hamper", "Anniversary", 1449, 2299, "MILESTONE", "Golden anniversary frame, chocolates, scented candle & greeting card."],
+      ["Couple Passport Cover & Travel Gift Box", "Couple", 1199, 1899, "HONEYMOON", "His & Hers customized name passport covers with chocolates."],
+      ["Midnight Cravings Chocolate Overload Box", "Chocolate", 899, 1499, "BESTSELLER", "12 varieties of imported & Indian chocolates with custom sticker."],
+      ["Husband Birthday Executive Gift Hamper", "Birthday", 1349, 2199, "FOR HUSBAND", "Leather belt, wallet, perfume, chocolates & personalized love note."],
+      ["Wife Birthday Royal Rose & Perfume Box", "Birthday", 1399, 2299, "FOR WIFE", "Luxury perfume, jewelry box, roses, chocolates & custom card."],
+      ["Cute Panda Mug & Chocolate Cozy Hamper", "Birthday", 729, 1299, "CUTE", "Ceramic panda mug, hot chocolate mix, chocolates & gift card."],
+      ["Soulmate Wooden Engraved Plaque & Choco Set", "Couple", 949, 1599, "ENGRAVED", "Custom wooden engraved photo plaque with Ferrero Rocher."],
+      ["Rose Quartz & Vanilla Luxury Gift Hamper", "Anniversary", 1249, 1999, "AESTHETIC", "Scented candles, body mist, chocolates & floral greeting card."],
+      ["Office Colleague Farewell & Birthday Box", "Birthday", 799, 1399, "CORPORATE", "Personalized temperature bottle, diary, pen & chocolates."],
+      ["Ferrero & Kinder Joy Mega Surprise Hamper", "Chocolate", 999, 1699, "MEGA PACK", "Ferrero Rocher, Kinder Joy, Dairy Milk Silk & fairy lights."],
+      ["Newlywed Couple Blessing & Keepsake Box", "Anniversary", 1349, 2199, "WEDDING", "Couple photo frame, aromatic candles, chocolates & custom card."],
+      ["Date Night Movie & Chocolate Couple Box", "Couple", 849, 1499, "FUN", "Couple mugs, gourmet popcorn, chocolates & date-night cards."],
+      ["Mom Special Appreciation & Pamper Hamper", "Birthday", 1199, 1899, "FOR MOM", "Best Mom frame, herbal tea, chocolates & heartfelt letter."],
+      ["Dad Special Classic Watch & Treats Box", "Birthday", 1299, 2099, "FOR DAD", "Classic watch, personalized pen, chocolates & Best Dad card."],
+      ["Pastel Macaron & Chocolate Aesthetic Box", "Chocolate", 899, 1499, "PASTEL", "Aesthetic pastel gift box with assorted chocolates & floral card."],
+      ["5 Years of Love Custom Timeline Frame Box", "Anniversary", 1149, 1899, "CUSTOM", "5-photo milestone frame with chocolates & warm fairy lights."],
+      ["Proposal Special 'Will You Marry Me' Box", "Couple", 1499, 2499, "PROPOSAL", "Ring box slot, red roses, LED lights, chocolates & love letter."],
+      ["Fiancé Surprise Personalized Hamper Trunk", "Couple", 1299, 2099, "FIANCÉ", "Custom name keepsake box, perfume, chocolates & greeting card."],
+      ["Chocolate Bouquet & Teddy Celebration Set", "Chocolate", 849, 1499, "BOUQUET", "Hand-tied chocolate flower bouquet with cute teddy & card."],
+      ["Graduation & New Job Success Gift Box", "Birthday", 949, 1599, "SUCCESS", "Personalized organizer, metal pen, chocolates & congrats card."],
+      ["Golden Hour Sunset Lamp & Choco Hamper", "Couple", 1099, 1799, "VIRAL", "Viral sunset projection lamp, chocolates & custom photo card."],
+      ["Velvet Jewelry Box & Rose Chocolate Hamper", "Anniversary", 1199, 1899, "ELEGANT", "Travel jewelry organizer, roses, chocolates & custom wish note."],
+      ["Grand Royal Nisha Signature Luxury Box", "Couple", 1499, 2499, "SIGNATURE", "Our flagship luxury trunk with photo frame, perfume, roses & chocolates."]
+    ];
+
+    const defaultProducts = catalogSeed.map((item, idx) => ({
+      id: "p" + (idx + 1),
+      name: item[0],
+      category: item[1],
+      price: item[2],
+      mrp: item[3],
+      badge: item[4],
+      desc: item[5],
+      img: giftImagesPool[idx % giftImagesPool.length]
+    }));
 
     const DEFAULT_BANNER = "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1400&q=85";
 
@@ -469,7 +574,7 @@
       logoUrl: "",
       bannerUrl: DEFAULT_BANNER,
       waNum: "919999999999",
-      waMsg: "👋 Need help customizing your gift? Chat with us!",
+      waMsg: "👋 Need help customizing your gift?",
       waStatus: "on",
       qrImg: "",
       upiId: "yourname@upi"
@@ -491,11 +596,8 @@
       }, err => console.log(err));
 
       db.collection("products").orderBy("createdAt", "desc").onSnapshot(snapshot => {
-        if (!snapshot.empty) {
-          liveProducts = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-        } else {
-          liveProducts = [...defaultProducts];
-        }
+        const cloudProds = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+        liveProducts = [...cloudProds, ...defaultProducts];
         renderProducts();
         if (document.getElementById('adminDashboardBox').style.display === 'block') loadAdminData();
       }, err => console.log(err));
@@ -527,7 +629,7 @@
       baseReviews.push({ name: `${fn} ${ln} (${city})`, text: reviewTemplates[i % reviewTemplates.length], initials: fn[0] + ln[0] });
     }
     let allReviews = [...baseReviews];
-    let visibleReviewsCount = 9;
+    let visibleReviewsCount = 8;
 
     function renderReviews() {
       const container = document.getElementById('reviewsContainer');
@@ -538,15 +640,15 @@
           <div class="testimonial-card">
             <div class="user-info">
               <div class="user-avatar">${rev.initials || 'NG'}</div>
-              <div><h4 style="font-size:0.96rem;">${rev.name}</h4><div class="verified-badge">✅ Verified Buyer • ★★★★★</div></div>
+              <div><h4 style="font-size:0.9rem;">${rev.name}</h4><div class="verified-badge">✅ Verified Buyer • ★★★★★</div></div>
             </div>
-            <p style="font-size: 0.88rem; color: #4b5563;">"${rev.text}"</p>
+            <p style="font-size: 0.83rem; color: #4b5563;">"${rev.text}"</p>
           </div>`;
       });
       document.getElementById('loadMoreBtn').style.display = (visibleReviewsCount >= allReviews.length) ? 'none' : 'block';
     }
 
-    function loadMoreReviews() { visibleReviewsCount += 18; renderReviews(); }
+    function loadMoreReviews() { visibleReviewsCount += 16; renderReviews(); }
 
     function applySiteSettings() {
       document.title = `${liveSettings.brandName} | ${liveSettings.tagline}`;
@@ -562,10 +664,9 @@
         logoImg.style.display = 'none';
       }
 
-      // Apply Hero Banner
       const heroSec = document.getElementById('home');
       const activeBanner = liveSettings.bannerUrl || DEFAULT_BANNER;
-      heroSec.style.backgroundImage = `linear-gradient(rgba(25, 6, 15, 0.60), rgba(25, 6, 15, 0.72)), url('${activeBanner}')`;
+      heroSec.style.backgroundImage = `linear-gradient(105deg, rgba(25, 8, 16, 0.82) 0%, rgba(25, 8, 16, 0.45) 100%), url('${activeBanner}')`;
 
       const waWidget = document.getElementById('waFloatingWidget');
       if (liveSettings.waStatus === 'off') {
@@ -581,23 +682,28 @@
       const grid = document.getElementById('dynamicProductGrid');
       grid.innerHTML = '';
       const filtered = (filterCat === 'All') ? liveProducts : liveProducts.filter(p => p.category === filterCat);
+      document.getElementById('productCounterBadge').innerText = `${filtered.length} Hampers`;
 
       filtered.forEach(p => {
-        const discount = p.mrp ? `Save ₹${p.mrp - p.price}` : 'Special Offer';
+        const discount = p.mrp ? `Save ₹${p.mrp - p.price}` : 'Special';
         grid.innerHTML += `
           <div class="product-card">
             <span class="badge">${p.badge || p.category}</span>
-            <img src="${p.img}" alt="${p.name}" class="product-image">
+            <img src="${p.img}" alt="${p.name}" class="product-image" loading="lazy">
             <div class="product-info">
-              <div class="rating">★★★★★ (Verified Reviews)</div>
-              <h3 class="product-title">${p.name}</h3>
-              <p class="product-desc">${p.desc}</p>
-              <div class="price-container">
-                ${p.mrp ? `<span class="original-price">₹${p.mrp}</span>` : ''}
-                <span class="current-price">₹${p.price}</span>
-                <span class="discount-badge">${discount}</span>
+              <div>
+                <div class="rating">★★★★★ (4.9)</div>
+                <h3 class="product-title">${p.name}</h3>
+                <p class="product-desc">${p.desc}</p>
               </div>
-              <button class="add-btn" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})">Select & Order Now</button>
+              <div>
+                <div class="price-container">
+                  <span class="current-price">₹${p.price}</span>
+                  ${p.mrp ? `<span class="original-price">₹${p.mrp}</span>` : ''}
+                  <span class="discount-badge">${discount}</span>
+                </div>
+                <button class="add-btn" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})">Order Now 🛒</button>
+              </div>
             </div>
           </div>`;
       });
@@ -790,7 +896,7 @@
         pList.innerHTML += `
           <div class="admin-list-item">
             <span><b>${p.name}</b> — ₹${p.price} (${p.category})</span>
-            ${p.docId ? `<button class="del-btn" onclick="deleteProduct('${p.docId}')">Delete</button>` : '<small style="color:#888;">Default</small>'}
+            ${p.docId ? `<button class="del-btn" onclick="deleteProduct('${p.docId}')">Delete</button>` : '<small style="color:#888;">Catalog</small>'}
           </div>`;
       });
 
