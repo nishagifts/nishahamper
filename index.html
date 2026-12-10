@@ -197,9 +197,7 @@
       <button class="cat-btn" onclick="filterProducts('Chocolate', this)">Chocolate & Rose</button>
     </div>
 
-    <div class="product-grid" id="dynamicProductGrid">
-      <p style="text-align:center; color:#666; grid-column: 1/-1;">Loading live gift collection...</p>
-    </div>
+    <div class="product-grid" id="dynamicProductGrid"></div>
   </div>
 
   <!-- Checkout Section -->
@@ -283,7 +281,7 @@
     <a id="waFloatLink" href="https://wa.me/919999999999" target="_blank" class="wa-float-btn"><span>💬</span> WhatsApp Support</a>
   </div>
 
-  <!-- Clean Customer Footer (No Admin Button Visible) -->
+  <!-- Clean Customer Footer -->
   <footer id="contact">
     <div class="footer-grid">
       <div class="footer-col">
@@ -432,10 +430,12 @@
     if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") emailjs.init(EMAILJS_PUBLIC_KEY);
 
     let db = null;
-    if (firebaseConfig && firebaseConfig.apiKey) {
-      firebase.initializeApp(firebaseConfig);
-      db = firebase.firestore();
-    }
+    try {
+      if (firebaseConfig && firebaseConfig.apiKey && typeof firebase !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+      }
+    } catch (err) { console.log("Firebase init note:", err); }
 
     const defaultProducts = [
       { id: "p1", name: "Premium Chocolate & Rose Gift Box", category: "Chocolate", price: 499, mrp: 999, badge: "BESTSELLER", desc: "Assorted chocolates, scented roses & custom greeting card.", img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80" },
@@ -457,11 +457,11 @@
     let cart = [];
 
     function startLiveCloudSync() {
-      if (!db) {
-        renderProducts();
-        applySiteSettings();
-        return;
-      }
+      // Instant zero-delay render first
+      renderProducts();
+      applySiteSettings();
+
+      if (!db) return;
 
       db.collection("site_config").doc("main").onSnapshot(doc => {
         if (doc.exists) {
@@ -469,7 +469,7 @@
           applySiteSettings();
           updateCartUI();
         }
-      });
+      }, err => console.log(err));
 
       db.collection("products").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         if (!snapshot.empty) {
@@ -479,13 +479,13 @@
         }
         renderProducts();
         if (document.getElementById('adminDashboardBox').style.display === 'block') loadAdminData();
-      });
+      }, err => console.log(err));
 
       db.collection("reviews").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         const cloudRevs = snapshot.docs.map(doc => doc.data());
         allReviews = [...cloudRevs, ...baseReviews];
         renderReviews();
-      });
+      }, err => console.log(err));
     }
 
     const firstNames = ["Rahul", "Priya", "Ankit", "Neha", "Rohit", "Pooja", "Vikram", "Sneha", "Amit", "Kavita", "Suresh", "Anjali", "Deepak", "Riya", "Manish", "Swati", "Karan", "Nisha", "Arjun", "Divya", "Harsh", "Komal", "Gaurav", "Megha", "Nitin", "Simran", "Abhishek", "Payal", "Tarun", "Sakshi"];
@@ -653,12 +653,14 @@
       const productsStr = items.join(", ");
 
       if (db) {
-        await db.collection("orders").add({
-          orderId, name, phone, email, address: `${address} - ${pincode}`,
-          giftMsg, products: productsStr, total, utr,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-          dateStr: new Date().toLocaleString()
-        });
+        try {
+          await db.collection("orders").add({
+            orderId, name, phone, email, address: `${address} - ${pincode}`,
+            giftMsg, products: productsStr, total, utr,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            dateStr: new Date().toLocaleString()
+          });
+        } catch (err) { console.log(err); }
       }
 
       if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
@@ -698,7 +700,6 @@
     }
     function closeAdminPanel() { document.getElementById('adminModal').style.display = 'none'; }
 
-    // Shortcut 1: Ctrl + Shift + A
     document.addEventListener('keydown', function(e) {
       if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
         e.preventDefault();
@@ -706,7 +707,6 @@
       }
     });
 
-    // Shortcut 2: URL mein #admin ya ?admin=1 likhne par
     function checkSecretAdminUrl() {
       if (window.location.hash === '#admin' || window.location.search.includes('admin=1')) {
         openAdminPanel();
@@ -771,19 +771,21 @@
       });
 
       if (db) {
-        const orderSnap = await db.collection("orders").orderBy("createdAt", "desc").get();
-        document.getElementById('adminOrderCount').innerText = orderSnap.size;
-        const oList = document.getElementById('adminOrdersList');
-        oList.innerHTML = orderSnap.empty ? '<p style="color:#777;">Abhi tak koi order nahi aaya hai.</p>' : '';
-        orderSnap.forEach(doc => {
-          const o = doc.data();
-          oList.innerHTML += `
-            <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
-              <div><b>${o.orderId}</b> | ${o.name} (${o.phone}) — <b>₹${o.total}</b></div>
-              <div style="font-size:0.8rem; color:#555;">Items: ${o.products} | UTR: <b>${o.utr}</b></div>
-              <div style="font-size:0.8rem; color:#555;">Address: ${o.address} | Msg: ${o.giftMsg}</div>
-            </div>`;
-        });
+        try {
+          const orderSnap = await db.collection("orders").orderBy("createdAt", "desc").get();
+          document.getElementById('adminOrderCount').innerText = orderSnap.size;
+          const oList = document.getElementById('adminOrdersList');
+          oList.innerHTML = orderSnap.empty ? '<p style="color:#777;">Abhi tak koi order nahi aaya hai.</p>' : '';
+          orderSnap.forEach(doc => {
+            const o = doc.data();
+            oList.innerHTML += `
+              <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
+                <div><b>${o.orderId}</b> | ${o.name} (${o.phone}) — <b>₹${o.total}</b></div>
+                <div style="font-size:0.8rem; color:#555;">Items: ${o.products} | UTR: <b>${o.utr}</b></div>
+                <div style="font-size:0.8rem; color:#555;">Address: ${o.address} | Msg: ${o.giftMsg}</div>
+              </div>`;
+          });
+        } catch (err) { console.log(err); }
       }
     }
 
