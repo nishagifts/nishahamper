@@ -42,23 +42,45 @@
 
     .cart-btn { background: var(--primary-grad); color: #fff; padding: 9px 15px; border: none; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 0.86rem; box-shadow: 0 4px 12px rgba(255, 75, 110, 0.28); }
 
-    /* COMPACT APP-STYLE ROUNDED HERO BANNER */
+    /* APP-STYLE ROUNDED HERO VIDEO BANNER */
     .hero-wrapper { max-width: 1200px; margin: 14px auto 0; padding: 0 14px; }
     .hero {
       position: relative;
       border-radius: 20px;
       background-color: #2d0a18;
-      background-image: linear-gradient(105deg, rgba(25, 8, 16, 0.82) 0%, rgba(25, 8, 16, 0.45) 100%), url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1400&q=85');
+      background-image: url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1400&q=85');
       background-size: cover;
       background-position: center;
-      padding: 36px 22px;
+      padding: 40px 22px;
       text-align: left;
       color: #ffffff;
       box-shadow: 0 10px 25px rgba(255, 75, 110, 0.16);
       overflow: hidden;
     }
+    .hero-video-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(105deg, rgba(22, 6, 14, 0.82) 0%, rgba(22, 6, 14, 0.42) 100%);
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+    }
     .hero-badge { display: inline-block; background: rgba(255, 255, 255, 0.95); color: var(--primary-dark); padding: 4px 12px; border-radius: 50px; font-size: 0.74rem; font-weight: 700; margin-bottom: 10px; }
-    .hero h1 { font-size: 2.1rem; margin-bottom: 8px; color: #ffffff; font-weight: 800; max-width: 560px; line-height: 1.2; }
+    .hero h1 { font-size: 2.1rem; margin-bottom: 8px; color: #ffffff; font-weight: 800; max-width: 560px; line-height: 1.2; text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
     .hero h1 span { color: #ff9eb0; }
     .hero p { font-size: 0.92rem; margin-bottom: 18px; color: #f3f4f6; max-width: 480px; line-height: 1.45; }
     .cta-button { background: var(--primary-grad); color: #fff; font-size: 0.92rem; padding: 11px 24px; border: none; border-radius: 50px; cursor: pointer; font-weight: 700; box-shadow: 0 6px 16px rgba(255, 75, 110, 0.4); }
@@ -97,6 +119,8 @@
     .discount-badge { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; }
     .add-btn { width: 100%; padding: 9px 10px; background: var(--primary-grad); color: #fff; border: none; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 75, 110, 0.22); }
     .add-btn:hover { opacity: 0.92; }
+
+    .empty-catalog-box { grid-column: 1 / -1; background: #fff; border: 1.5px dashed #ffc2d1; border-radius: 16px; padding: 36px 20px; text-align: center; color: var(--text-muted); }
 
     /* CHECKOUT */
     #checkout-page { display: none; background: #fff; border-top: 3px solid var(--primary); padding: 35px 14px; margin-top: 30px; }
@@ -162,7 +186,7 @@
     /* MOBILE 2-COLUMN APP GRID */
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .hero { padding: 24px 16px; border-radius: 16px; }
+      .hero { padding: 26px 16px; border-radius: 16px; }
       .hero h1 { font-size: 1.42rem; }
       .hero p { font-size: 0.8rem; margin-bottom: 14px; }
       .cta-button { padding: 9px 18px; font-size: 0.82rem; }
@@ -194,7 +218,7 @@
       </a>
       <nav class="nav-links">
         <a href="#home">Home</a>
-        <a href="#products">50+ Hampers</a>
+        <a href="#products">Gift Hampers</a>
         <a href="#reviews">Reviews (125+)</a>
         <a href="#contact">Policies</a>
       </nav>
@@ -202,20 +226,26 @@
     </div>
   </header>
 
-  <!-- APP-STYLE ROUNDED HERO BANNER -->
+  <!-- APP-STYLE ROUNDED HERO VIDEO BANNER -->
   <div class="hero-wrapper">
     <section class="hero" id="home">
-      <div class="hero-badge">⭐ Rated 4.9/5 • 10,000+ Happy Customers</div>
-      <h1>Make Every Moment Special with <span>Customized Hampers</span></h1>
-      <p>Luxury chocolates, personalized photo frames, perfumes & heartfelt cards delivered across India.</p>
-      <button class="cta-button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore 50+ Gifts →</button>
+      <video id="heroVideoPlayer" class="hero-video-bg" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1400&q=85">
+        <source id="heroVideoSource" src="https://assets.mixkit.co/videos/preview/mixkit-wrapping-a-gift-box-with-a-red-ribbon-42437-large.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badge">⭐ Rated 4.9/5 • 10,000+ Happy Customers</div>
+        <h1>Make Every Moment Special with <span>Customized Hampers</span></h1>
+        <p>Luxury chocolates, personalized photo frames, perfumes & heartfelt cards delivered across India.</p>
+        <button class="cta-button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Collection →</button>
+      </div>
     </section>
   </div>
 
   <!-- SCROLLABLE CATEGORY CHIPS -->
   <div class="category-bar-wrap">
     <div class="category-filter" id="categoryButtons">
-      <button class="cat-btn active" onclick="filterProducts('All', this)">🔥 All Gifts (50)</button>
+      <button class="cat-btn active" onclick="filterProducts('All', this)">🔥 All Gifts</button>
       <button class="cat-btn" onclick="filterProducts('Couple', this)">❤️ Couple Special</button>
       <button class="cat-btn" onclick="filterProducts('Birthday', this)">🎂 Birthday</button>
       <button class="cat-btn" onclick="filterProducts('Chocolate', this)">🍫 Chocolate & Rose</button>
@@ -233,14 +263,14 @@
     </div>
   </div>
 
-  <!-- PRODUCT GRID -->
+  <!-- PRODUCT GRID (POPULATED ONLY FROM YOUR ADMIN PANEL) -->
   <div class="container" id="products">
     <div class="section-header-row">
       <div>
-        <h2 class="section-title">🔥 Trending Gift Hampers</h2>
-        <p class="section-subtitle">Handcrafted & personalized with love (₹700 – ₹1,499)</p>
+        <h2 class="section-title">🔥 Bestselling Gift Hampers</h2>
+        <p class="section-subtitle">Handcrafted & personalized with love</p>
       </div>
-      <span class="count-pill" id="productCounterBadge">50 Hampers</span>
+      <span class="count-pill" id="productCounterBadge">0 Hampers</span>
     </div>
 
     <div class="product-grid" id="dynamicProductGrid"></div>
@@ -369,7 +399,7 @@
       <div id="adminDashboardBox" style="display: none;">
         <div class="admin-tabs">
           <button class="admin-tab-btn active" onclick="switchAdminTab('tabGifts', this)">🎁 Manage Gifts</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('tabBrand', this)">🎨 Logo, Banner & WA</button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('tabBrand', this)">🎬 Video Banner, Logo & WA</button>
           <button class="admin-tab-btn" onclick="switchAdminTab('tabQr', this)">💳 Payment QR</button>
           <button class="admin-tab-btn" onclick="switchAdminTab('tabReviews', this)">⭐ Add Review</button>
           <button class="admin-tab-btn" onclick="switchAdminTab('tabOrders', this)">📦 Live Orders (<span id="adminOrderCount">0</span>)</button>
@@ -398,13 +428,13 @@
             <input type="text" id="newGiftImgUrl" placeholder="Image URL or Uploaded Data">
           </div>
           <button class="admin-btn" onclick="addNewGiftProduct()">+ Publish Gift Live</button>
-          <h4 style="margin: 18px 0 8px;">📋 Live Gifts List</h4>
+          <h4 style="margin: 18px 0 8px;">📋 Your Live Gifts List</h4>
           <div id="adminProductList"></div>
         </div>
 
-        <!-- TAB 2: LOGO, BANNER & WHATSAPP -->
+        <!-- TAB 2: VIDEO BANNER, LOGO & WHATSAPP -->
         <div id="tabBrand" class="admin-tab-content">
-          <h4 style="margin-bottom: 10px;">🏷️ Brand Name, Logo & Hero Banner</h4>
+          <h4 style="margin-bottom: 10px;">🎬 Hero Video Banner, Brand Name & Logo</h4>
           <div class="form-group"><label>Website Brand Name</label><input type="text" id="cfgBrandName" placeholder="Nisha Gifts"></div>
           <div class="form-group"><label>Tagline</label><input type="text" id="cfgTagline" placeholder="Personalized & Customized Gifts"></div>
           <div class="form-group">
@@ -413,9 +443,13 @@
             <input type="text" id="cfgLogoUrl" placeholder="Logo URL">
           </div>
           <div class="form-group">
-            <label>Upload Main Hero Banner Photo OR Paste Banner Image URL</label>
+            <label>Hero Banner Video Link (.mp4 direct URL)</label>
+            <input type="text" id="cfgBannerVideoUrl" placeholder="https://example.com/your-gift-video.mp4">
+          </div>
+          <div class="form-group">
+            <label>Banner Poster Image (Video load hone se pehle dikhne wali photo)</label>
             <input type="file" accept="image/*" onchange="compressAndSetImage(event, 'cfgBannerUrl', 1000)" style="margin-bottom: 6px;">
-            <input type="text" id="cfgBannerUrl" placeholder="Banner Image URL">
+            <input type="text" id="cfgBannerUrl" placeholder="Poster Image URL">
           </div>
           <hr style="margin: 16px 0; border: 0; border-top: 1px solid #eee;">
           <h4 style="margin-bottom: 10px;">💬 Side WhatsApp Popup</h4>
@@ -489,90 +523,16 @@
       }
     } catch (err) { console.log("Firebase init note:", err); }
 
-    // ========================================================
-    // 50 CURATED GIFT HAMPERS (ALL PRICED ₹700 TO ₹1499)
-    // ========================================================
-    const giftImagesPool = [
-      "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1548848221-0c2e497ed557?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
-    ];
+    const DEFAULT_BANNER_IMG = "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1400&q=85";
+    const DEFAULT_BANNER_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-wrapping-a-gift-box-with-a-red-ribbon-42437-large.mp4";
 
-    const catalogSeed = [
-      ["Royal Couple Photo Frame & Chocolate Hamper", "Couple", 899, 1499, "BESTSELLER", "Custom couple photo frame, Dairy Milk Silk, fairy lights & greeting card."],
-      ["Midnight Birthday Surprise Luxury Box", "Birthday", 999, 1699, "TRENDING", "Birthday sash, chocolates, scented candle, fairy lights & custom wish card."],
-      ["Ferrero Rocher & Red Rose Velvet Box", "Chocolate", 1199, 1899, "LUXURY", "16-pc Ferrero Rocher, preserved red roses & personalized love note."],
-      ["Forever Together Anniversary Keepsake Box", "Anniversary", 1299, 1999, "ANNIVERSARY", "Engraved couple mug, photo stand, chocolates & golden ribbon gift box."],
-      ["Sweetheart Dairy Milk & Teddy Hamper", "Couple", 749, 1299, "POPULAR", "Cute plush teddy, assorted Dairy Milk chocolates & custom name card."],
-      ["Queen's Birthday Pink Pamper & Choco Box", "Birthday", 1099, 1799, "FOR HER", "Luxury perfume mist, scrunchies, chocolates & customized birthday card."],
-      ["King's Classic Watch, Wallet & Choco Hamper", "Birthday", 1399, 2199, "FOR HIM", "Personalized wallet, stylish analog watch, chocolates & gift box."],
-      ["Assorted Silk & KitKat Celebration Basket", "Chocolate", 799, 1399, "CHOCO LOVER", "Loaded basket with Silk, KitKat, Ferrero & personalized message tag."],
-      ["Golden Memories Polaroid & Fairy Light Box", "Couple", 849, 1499, "MOST LOVED", "10 custom polaroid photos, wooden clips, warm LED lights & chocolates."],
-      ["Romantic Rose Perfume & Chocolate Trunk", "Anniversary", 1449, 2299, "PREMIUM", "Bella Vita luxury perfume, dark chocolates, roses & keepsake trunk."],
-      ["First Birthday Milestone Keepsake Hamper", "Birthday", 949, 1599, "SPECIAL", "Custom photo frame, greeting card, chocolates & decorative LED box."],
-      ["Mr & Mrs Customized Mug & Treats Box", "Couple", 1149, 1799, "COUPLE", "Pair of printed Mr & Mrs ceramic mugs with assorted premium chocolates."],
-      ["Dark Chocolate & Scented Candle Spa Hamper", "Chocolate", 899, 1499, "RELAX", "Aromatic jar candle, dark chocolate bars, bath salt & custom card."],
-      ["1st Anniversary Photo Collage & Rose Box", "Anniversary", 1249, 1999, "BESTSELLER", "Custom anniversary collage frame, velvet roses & Ferrero Rocher."],
-      ["Best Friend Forever Surprise Gift Box", "Birthday", 799, 1399, "BFF SPECIAL", "Friendship keepsake frame, chocolates, keychain & custom message."],
-      ["Luxury Red & Gold Valentine Style Hamper", "Couple", 1349, 2099, "ROMANTIC", "Red roses, luxury fragrance, assorted chocolates & love letter scroll."],
-      ["Choco-Burst Birthday Explosion Box", "Birthday", 1049, 1699, "SURPRISE", "Multi-layer handmade photo & chocolate explosion gift box."],
-      ["Belgian Truffle & Golden Rose Gift Set", "Chocolate", 1199, 1899, "GOURMET", "Rich chocolate truffles paired with 24k gold-plated rose & box."],
-      ["Silver Jubilee Parents Anniversary Hamper", "Anniversary", 1499, 2499, "ROYAL", "Grand family photo frame, dry fruits, chocolates & blessing card."],
-      ["Long Distance Love Custom Map & Choco Box", "Couple", 999, 1699, "CUSTOM", "Personalized city-to-city love frame, chocolates & handwritten card."],
-      ["Sister Special Rakhi & Birthday Luxury Box", "Birthday", 899, 1499, "FOR SISTER", "Jewelry organizer, scrunchies, chocolates & custom sister note."],
-      ["Brother Special Grooming & Choco Hamper", "Birthday", 1099, 1799, "FOR BROTHER", "Perfume, sunglasses, assorted chocolates & personalized wish card."],
-      ["Heart-Shaped Chocolate & Rose Bouquet Box", "Chocolate", 949, 1599, "HEART BOX", "Velvet heart box filled with Ferrero Rocher & red satin roses."],
-      ["Engagement Congratulations Luxury Trunk", "Anniversary", 1399, 2199, "ENGAGEMENT", "Couple name stand, luxury perfume, chocolates & celebration card."],
-      ["Starry Night LED Photo Frame & Choco Gift", "Couple", 849, 1499, "LED GIFT", "Glowing LED photo frame with assorted chocolates in gift box."],
-      ["Sweet Sixteen Birthday Princess Hamper", "Birthday", 1149, 1899, "TRENDING", "Tiara, lip balm, chocolates, polaroids & custom birthday card."],
-      ["Hazelnut & Almond Artisanal Choco Crate", "Chocolate", 749, 1299, "FRESH", "Handcrafted nut chocolates in a reusable wooden gift crate."],
-      ["25th Wedding Milestone Golden Hamper", "Anniversary", 1449, 2299, "MILESTONE", "Golden anniversary frame, chocolates, scented candle & greeting card."],
-      ["Couple Passport Cover & Travel Gift Box", "Couple", 1199, 1899, "HONEYMOON", "His & Hers customized name passport covers with chocolates."],
-      ["Midnight Cravings Chocolate Overload Box", "Chocolate", 899, 1499, "BESTSELLER", "12 varieties of imported & Indian chocolates with custom sticker."],
-      ["Husband Birthday Executive Gift Hamper", "Birthday", 1349, 2199, "FOR HUSBAND", "Leather belt, wallet, perfume, chocolates & personalized love note."],
-      ["Wife Birthday Royal Rose & Perfume Box", "Birthday", 1399, 2299, "FOR WIFE", "Luxury perfume, jewelry box, roses, chocolates & custom card."],
-      ["Cute Panda Mug & Chocolate Cozy Hamper", "Birthday", 729, 1299, "CUTE", "Ceramic panda mug, hot chocolate mix, chocolates & gift card."],
-      ["Soulmate Wooden Engraved Plaque & Choco Set", "Couple", 949, 1599, "ENGRAVED", "Custom wooden engraved photo plaque with Ferrero Rocher."],
-      ["Rose Quartz & Vanilla Luxury Gift Hamper", "Anniversary", 1249, 1999, "AESTHETIC", "Scented candles, body mist, chocolates & floral greeting card."],
-      ["Office Colleague Farewell & Birthday Box", "Birthday", 799, 1399, "CORPORATE", "Personalized temperature bottle, diary, pen & chocolates."],
-      ["Ferrero & Kinder Joy Mega Surprise Hamper", "Chocolate", 999, 1699, "MEGA PACK", "Ferrero Rocher, Kinder Joy, Dairy Milk Silk & fairy lights."],
-      ["Newlywed Couple Blessing & Keepsake Box", "Anniversary", 1349, 2199, "WEDDING", "Couple photo frame, aromatic candles, chocolates & custom card."],
-      ["Date Night Movie & Chocolate Couple Box", "Couple", 849, 1499, "FUN", "Couple mugs, gourmet popcorn, chocolates & date-night cards."],
-      ["Mom Special Appreciation & Pamper Hamper", "Birthday", 1199, 1899, "FOR MOM", "Best Mom frame, herbal tea, chocolates & heartfelt letter."],
-      ["Dad Special Classic Watch & Treats Box", "Birthday", 1299, 2099, "FOR DAD", "Classic watch, personalized pen, chocolates & Best Dad card."],
-      ["Pastel Macaron & Chocolate Aesthetic Box", "Chocolate", 899, 1499, "PASTEL", "Aesthetic pastel gift box with assorted chocolates & floral card."],
-      ["5 Years of Love Custom Timeline Frame Box", "Anniversary", 1149, 1899, "CUSTOM", "5-photo milestone frame with chocolates & warm fairy lights."],
-      ["Proposal Special 'Will You Marry Me' Box", "Couple", 1499, 2499, "PROPOSAL", "Ring box slot, red roses, LED lights, chocolates & love letter."],
-      ["Fiancé Surprise Personalized Hamper Trunk", "Couple", 1299, 2099, "FIANCÉ", "Custom name keepsake box, perfume, chocolates & greeting card."],
-      ["Chocolate Bouquet & Teddy Celebration Set", "Chocolate", 849, 1499, "BOUQUET", "Hand-tied chocolate flower bouquet with cute teddy & card."],
-      ["Graduation & New Job Success Gift Box", "Birthday", 949, 1599, "SUCCESS", "Personalized organizer, metal pen, chocolates & congrats card."],
-      ["Golden Hour Sunset Lamp & Choco Hamper", "Couple", 1099, 1799, "VIRAL", "Viral sunset projection lamp, chocolates & custom photo card."],
-      ["Velvet Jewelry Box & Rose Chocolate Hamper", "Anniversary", 1199, 1899, "ELEGANT", "Travel jewelry organizer, roses, chocolates & custom wish note."],
-      ["Grand Royal Nisha Signature Luxury Box", "Couple", 1499, 2499, "SIGNATURE", "Our flagship luxury trunk with photo frame, perfume, roses & chocolates."]
-    ];
-
-    const defaultProducts = catalogSeed.map((item, idx) => ({
-      id: "p" + (idx + 1),
-      name: item[0],
-      category: item[1],
-      price: item[2],
-      mrp: item[3],
-      badge: item[4],
-      desc: item[5],
-      img: giftImagesPool[idx % giftImagesPool.length]
-    }));
-
-    const DEFAULT_BANNER = "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1400&q=85";
-
-    let liveProducts = [...defaultProducts];
+    let liveProducts = [];
     let liveSettings = {
       brandName: "Nisha Gifts",
       tagline: "Personalized & Customized Gifts",
       logoUrl: "",
-      bannerUrl: DEFAULT_BANNER,
+      bannerUrl: DEFAULT_BANNER_IMG,
+      bannerVideoUrl: DEFAULT_BANNER_VIDEO,
       waNum: "919999999999",
       waMsg: "👋 Need help customizing your gift?",
       waStatus: "on",
@@ -596,8 +556,7 @@
       }, err => console.log(err));
 
       db.collection("products").orderBy("createdAt", "desc").onSnapshot(snapshot => {
-        const cloudProds = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-        liveProducts = [...cloudProds, ...defaultProducts];
+        liveProducts = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
         renderProducts();
         if (document.getElementById('adminDashboardBox').style.display === 'block') loadAdminData();
       }, err => console.log(err));
@@ -664,9 +623,19 @@
         logoImg.style.display = 'none';
       }
 
+      // Apply Hero Video & Fallback Poster
       const heroSec = document.getElementById('home');
-      const activeBanner = liveSettings.bannerUrl || DEFAULT_BANNER;
-      heroSec.style.backgroundImage = `linear-gradient(105deg, rgba(25, 8, 16, 0.82) 0%, rgba(25, 8, 16, 0.45) 100%), url('${activeBanner}')`;
+      const activePoster = liveSettings.bannerUrl || DEFAULT_BANNER_IMG;
+      heroSec.style.backgroundImage = `url('${activePoster}')`;
+
+      const videoEl = document.getElementById('heroVideoPlayer');
+      const videoSrcEl = document.getElementById('heroVideoSource');
+      const activeVideo = liveSettings.bannerVideoUrl || DEFAULT_BANNER_VIDEO;
+      videoEl.poster = activePoster;
+      if (videoSrcEl.src !== activeVideo) {
+        videoSrcEl.src = activeVideo;
+        videoEl.load();
+      }
 
       const waWidget = document.getElementById('waFloatingWidget');
       if (liveSettings.waStatus === 'off') {
@@ -683,6 +652,15 @@
       grid.innerHTML = '';
       const filtered = (filterCat === 'All') ? liveProducts : liveProducts.filter(p => p.category === filterCat);
       document.getElementById('productCounterBadge').innerText = `${filtered.length} Hampers`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-catalog-box">
+            <h3 style="color:#111827; margin-bottom:6px;">🎁 New Gift Hampers Coming Soon!</h3>
+            <p style="font-size:0.86rem;">Admin Panel (<code>#admin</code>) se apne gift hampers add karein.</p>
+          </div>`;
+        return;
+      }
 
       filtered.forEach(p => {
         const discount = p.mrp ? `Save ₹${p.mrp - p.price}` : 'Special';
@@ -883,6 +861,7 @@
       document.getElementById('cfgBrandName').value = liveSettings.brandName;
       document.getElementById('cfgTagline').value = liveSettings.tagline;
       document.getElementById('cfgLogoUrl').value = liveSettings.logoUrl;
+      document.getElementById('cfgBannerVideoUrl').value = liveSettings.bannerVideoUrl || "";
       document.getElementById('cfgBannerUrl').value = liveSettings.bannerUrl || "";
       document.getElementById('cfgWaNumber').value = liveSettings.waNum;
       document.getElementById('cfgWaMsg').value = liveSettings.waMsg;
@@ -891,12 +870,12 @@
       document.getElementById('cfgUpiId').value = liveSettings.upiId;
 
       const pList = document.getElementById('adminProductList');
-      pList.innerHTML = '';
+      pList.innerHTML = liveProducts.length === 0 ? '<p style="color:#777; font-size:0.84rem;">Abhi koi gift add nahi hai.</p>' : '';
       liveProducts.forEach(p => {
         pList.innerHTML += `
           <div class="admin-list-item">
             <span><b>${p.name}</b> — ₹${p.price} (${p.category})</span>
-            ${p.docId ? `<button class="del-btn" onclick="deleteProduct('${p.docId}')">Delete</button>` : '<small style="color:#888;">Catalog</small>'}
+            <button class="del-btn" onclick="deleteProduct('${p.docId}')">Delete</button>
           </div>`;
       });
 
@@ -934,11 +913,16 @@
         name, category, price, mrp, badge: "NEW", desc, img,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
+      document.getElementById('newGiftName').value = '';
+      document.getElementById('newGiftPrice').value = '';
+      document.getElementById('newGiftMrp').value = '';
+      document.getElementById('newGiftDesc').value = '';
+      document.getElementById('newGiftImgUrl').value = '';
       alert("✅ Gift Live ho gaya hai!");
     }
 
     async function deleteProduct(docId) {
-      if (db && confirm("Is gift ko delete karein?")) {
+      if (db && docId && confirm("Is gift ko delete karein?")) {
         await db.collection("products").doc(docId).delete();
       }
     }
@@ -949,12 +933,13 @@
         brandName: document.getElementById('cfgBrandName').value.trim(),
         tagline: document.getElementById('cfgTagline').value.trim(),
         logoUrl: document.getElementById('cfgLogoUrl').value.trim(),
-        bannerUrl: document.getElementById('cfgBannerUrl').value.trim() || DEFAULT_BANNER,
+        bannerVideoUrl: document.getElementById('cfgBannerVideoUrl').value.trim() || DEFAULT_BANNER_VIDEO,
+        bannerUrl: document.getElementById('cfgBannerUrl').value.trim() || DEFAULT_BANNER_IMG,
         waNum: document.getElementById('cfgWaNumber').value.trim(),
         waMsg: document.getElementById('cfgWaMsg').value.trim(),
         waStatus: document.getElementById('cfgWaStatus').value
       }, { merge: true });
-      alert("✅ Logo, Banner aur WhatsApp Settings Live ho gayi hain!");
+      alert("✅ Video Banner, Logo aur WhatsApp Settings Live ho gayi hain!");
     }
 
     async function saveQrSettings() {
