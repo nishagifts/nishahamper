@@ -1028,4 +1028,31 @@
 
     // INIT (SAFE ORDER - NO orderBy CRASH)
     renderReviews();
-    renderProducts(
+    renderProducts();
+    applySiteSettings();
+    checkSecretAdminUrl();
+
+    if (db) {
+      try {
+        db.collection("site_config").doc("main").onSnapshot(doc => {
+          if (doc.exists) {
+            liveSettings = Object.assign({}, liveSettings, doc.data());
+            applySiteSettings();
+            updateCartUI();
+          }
+        });
+        db.collection("products").onSnapshot(snapshot => {
+          liveProducts = snapshot.docs.map(doc => Object.assign({ docId: doc.id }, doc.data()));
+          renderProducts();
+          if (document.getElementById("adminDashboardBox").style.display === "block") loadAdminData();
+        });
+        db.collection("reviews").onSnapshot(snapshot => {
+          const cloudRevs = snapshot.docs.map(doc => doc.data());
+          allReviews = cloudRevs.concat(baseReviews);
+          renderReviews();
+        });
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>
