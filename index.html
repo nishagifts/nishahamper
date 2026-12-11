@@ -82,7 +82,7 @@
     .discount-badge { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; }
     .add-btn { width: 100%; padding: 9px 10px; background: var(--primary-grad); color: #fff; border: none; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
 
-    .empty-catalog-box { grid-column: 1 / -1; background: #fff; border: 1.5px dashed #d8c5b4; border-radius: 16px; padding: 36px 20px; text-align: center; color: var(--text-muted); }
+    .empty-catalog-box { grid-column: 1 / -1; background: #fff; border: 1.5px dashed #d8c5b4; border-radius: 16px; padding: 40px 20px; text-align: center; color: var(--text-muted); }
 
     /* CHECKOUT + 1-CLICK UPI */
     #checkout-page { display: none; background: #fff; border-top: 3px solid var(--primary); padding: 35px 14px; margin-top: 30px; }
@@ -684,7 +684,7 @@
       document.getElementById("productCounterBadge").innerText = filtered.length + " Hampers";
 
       if (filtered.length === 0) {
-        grid.innerHTML = '<div class="empty-catalog-box"><h3 style="color:var(--primary-dark);margin-bottom:6px;">🎁 New Gift Hampers Coming Soon!</h3><p style="font-size:0.86rem;">Admin Panel (<code>#admin</code>) se apne gift hampers add karein.</p></div>';
+        grid.innerHTML = '<div class="empty-catalog-box"><h3 style="color:var(--primary-dark);margin-bottom:6px;">🎁 Coming Soon</h3><p style="font-size:0.86rem;">Our handcrafted gift hampers will be live shortly!</p></div>';
         return;
       }
 
